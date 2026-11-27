@@ -1,0 +1,26 @@
+name: Furkan Ünsalan
+role: Full-stack engineer
+location: Istanbul, Türkiye
+email: hello@furkanunsalan.dev
+emailText: hello [at] furkanunsalan [dot] dev
+tagline: I build platforms where people meet.
+intro: |
+  Software engineering student who keeps ending up on the parts of the web that
+  bring people together: events, communities, learning platforms. The rest of my
+  hours go to open-source, side projects, privacy, and self-hosting, usually a tab
+  I forgot to close last week. I'm happiest shipping something real and talking to
+  the people actually using it. Full-stack by trade, and a doer of everything in
+  practice.
+links:
+  - label: GitHub
+    url: https://github.com/furkanunsalan
+  - label: LinkedIn
+    url: https://linkedin.com/in/furkanunsalan
+  - label: X
+    url: https://x.com/furkanunsalan
+  - label: Email
+    text: hello [at] furkanunsalan [dot] dev
+    url: mailto:hello@furkanunsalan.dev
+pgp:
+  label: pgp::A728E9CA9578CBA7
+  url: ""

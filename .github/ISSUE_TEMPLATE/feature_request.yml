@@ -1,0 +1,19 @@
+name: Small suggestion
+description: Suggest a focused content or accessibility improvement.
+title: "[suggestion] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion
+      description: What should change, and why?
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This does not add analytics, cookies, forms, or third-party scripts.
+          required: true

@@ -1,0 +1,22 @@
+{
+  "name": "website",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.20.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && serve dist -l 4321",
+    "preview": "serve dist -l 4321",
+    "check": "node scripts/check-dist.mjs && node scripts/check-names.mjs",
+    "cv": "pnpm --dir cv build"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.1.0",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "html-validate": "^9.7.1",
+    "serve": "^14.2.4"
+  }
+}

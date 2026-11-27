@@ -1,0 +1,160 @@
+- slug: myne
+  name: myne
+  year: 2024-2026
+  role: Co-founder, product & UI
+  stack: Rust · Tauri 2 · React 19 · XChaCha20-Poly1305
+  summary: >-
+    An end-to-end encrypted, local-first markdown notes app. The vault stays on
+    your device; sync is an optional server you run, and the server only ever
+    sees ciphertext. I am a co-founder, and most of the product side is mine:
+    UI, interaction, and product quality.
+  link: https://myne.md
+  linkLabel: myne.md
+  featured: true
+  contributor: false
+  body: |
+    Myne is the project I keep coming back to. It is a markdown notes app with
+    no plaintext mode: note content, titles, folder structure, timestamps, and
+    attachments stay encrypted at rest and in transit. There is no email at
+    signup. A 20-character account number identifies you, recovery is a BIP-39
+    phrase, and the protocol is the same whether you run the sync server or
+    somebody else does.
+
+    I am a co-founder. Most of the product side is mine: the UI, the
+    interaction, and the quality bar. On the engineering side I work on the Rust
+    protocol crate (Argon2id, XChaCha20-Poly1305, subkey derivation, recovery),
+    the shared Rust core, the Tauri 2 desktop host, the React 19 UI shared by
+    desktop, web, and mobile, and the MCP sidecar that lets a program you
+    configure read an unlocked vault through the same local door. The spec and
+    threat model are public; marketing copy is not allowed to exceed them.
+- slug: teachfluence-studio
+  name: Teachfluence Studio
+  year: 2025-2026
+  role: Took it to 1.0 release candidate
+  stack: Expo · React Native · Relay · TypeScript
+  summary: >-
+    The admin and agent companion for an education platform: revenue, students,
+    the support inbox, and community, on the same GraphQL API as the web admin.
+  link: ""
+  linkLabel: ""
+  featured: false
+  contributor: false
+  body: |
+    Studio is an admin/agent-only React Native app for running the parts of the
+    platform that do not wait for a desk: revenue, students, the support inbox,
+    and community. It talks to the same GraphQL API as the web admin through
+    Relay, with the same authentication and permission model.
+
+    I led the app from the first screen through its 1.0 release candidate on
+    TestFlight: the navigation and data layer, the revenue and student flows, the
+    support inbox, and the community surfaces. The release candidate added Sign
+    in with Apple, in-app account deletion, per-type push channels, payout and
+    failed-payment notices, resend-access email, and iPad layout support.
+- slug: events-platform
+  name: A private events & community platform
+  year: 2025-2026
+  role: Founding frontend engineer
+  stack: Next.js 15 · React 19 · Expo · socket.io · LiveKit · Storybook · Vitest
+  summary: >-
+    One product for events and the communities around them: discovery,
+    communities, chat and voice, ticketing, and the organizer panel. Built from
+    zero to 7,000+ users, then left in November 2026.
+  link: ""
+  linkLabel: ""
+  featured: false
+  contributor: false
+  note: Name withheld while the product is private.
+  body: |
+    An events and community product that started as three separate social tools
+    and became one platform. The public side covers discovery, community pages,
+    event pages, ticketing, and checkout. The organizer side runs events,
+    members, segments, mailing, and revenue.
+
+    I joined at founding and built the web and mobile clients from zero. The web
+    app is Next.js 15 App Router with React 19, server rendering for public
+    pages, and a whitelisted BFF that hides upstream response shapes and keeps
+    service-account credentials server-side. The companion is Expo / React
+    Native with the same GraphQL contract and design language.
+
+    Ticketing was a full slice: paid events, checkout, promotions, order states,
+    refunds, and the organizer view of revenue. The organizer panel also covered
+    event lifecycle, members, segments, bulk actions, exports, and a mailing
+    surface. I worked directly with the backend and design teams on the contracts
+    and the flows, then reviewed the mobile and backend work that touched the
+    frontend.
+
+    For the community layer I built a social product on the same account model:
+    channels, DMs, announcements, galleries, Discord-style voice rooms, and
+    1-on-1 voice/video over LiveKit. The Storybook design system shipped in six
+    locales, with the public pages tuned for SEO and the signed-in views tuned
+    for density.
+
+    I owned architecture, planning, and roughly 99% of the frontend. That
+    includes the BFF, the Storybook design system, the Vitest/MSW test
+    architecture across 16K+ lines, the paid-ticketing flow, the organizer
+    panel, the socket.io and LiveKit layer, SEO, Search Console, coverage
+    ratchets, and the pre-push release gate. The platform reached 7,000+ users
+    before I left in November 2026.
+- slug: community-infrastructure
+  name: Community platform infrastructure
+  year: 2024-2026
+  role: Platform lead
+  stack: Cloudflare Workers · D1 · R2 · KV · Queues · Vectorize
+  summary: >-
+    The edge-native platform behind a 15,000-member developer community: a dozen
+    Workers apps, per-app D1 databases, shared identity, and no origin servers.
+  link: ""
+  linkLabel: ""
+  featured: false
+  contributor: false
+  body: |
+    A community platform built entirely on Cloudflare: about a dozen Workers
+    applications sharing one self-hosted identity provider, per-app D1
+    databases, and a common set of KV, R2, Queues, Workers AI, Vectorize, and
+    Durable Objects. One Cloudflare account, no origin servers.
+
+    I led the platform work: the shared identity and deployment model, the
+    event and content surfaces, the semantic search pipeline, and the internal
+    tooling that let a small team keep a 15,000-member community running.
+- slug: turk-adfilter
+  name: Turk-AdFilter
+  year: 2024-2026
+  role: Contributor
+  stack: Adblock Plus syntax · uBlock Origin · Pi-hole
+  summary: >-
+    A community-driven filter list that blocks Turkish ads, trackers, and
+    harmful hosts. I contribute filters and maintenance to the upstream project.
+  link: https://github.com/omerdduran/turk-adfilter
+  linkLabel: upstream repository
+  featured: false
+  contributor: true
+  body: |
+    Turk-AdFilter is a community-maintained filter list for Turkish websites. It
+    blocks Turkish ad networks, tracking services, and malicious hosts, and ships
+    in Adblock, hosts, dnsmasq, Unbound, and BIND RPZ formats so it works in
+    browser blockers and network-wide DNS setups.
+
+    I am a contributor, not the maintainer. My work is in the filter rules and
+    maintenance alongside the upstream project.
+- slug: this-site
+  name: furkanunsalan.dev
+  year: 2026
+  role: Design & build
+  stack: Node build script · hand-written HTML/CSS · Caddy
+  summary: >-
+    This site: a static, frameworkless archive with no database, no analytics,
+    no cookies, and no third-party requests. One small local script for the
+    cursor and favicon.
+  link: https://furkanunsalan.dev
+  linkLabel: furkanunsalan.dev
+  featured: false
+  contributor: false
+  body: |
+    This site is a set of Markdown and YAML files rendered into plain HTML by a
+    small Node script. There is no runtime framework, no database, no admin, no
+    analytics, no cookies, and no third-party request. The only client script is
+    a small local file for the custom cursor and the animated favicon.
+
+    The design is an AMOLED black surface with a little paper on top: warm
+    off-white type, a faint grain, hairline rules, and paper-toned diagrams. The
+    commit graph is a build-time snapshot, not a live GitHub widget.

@@ -1,0 +1,11 @@
+/* TEAM */
+Furkan Ünsalan
+Role: software engineer, builder
+Location: Istanbul, Türkiye
+Contact: hello [at] furkanunsalan [dot] dev
+
+/* SITE */
+Standards: HTML5, CSS3
+Components: hand-written CSS, one small local ui.js
+Software: Node build script, Caddy
+License: MIT (code), CC BY-NC 4.0 (content)

@@ -1,0 +1,129 @@
+professional:
+  - org: Teachfluence
+    role: Full Stack Developer
+    start: 2025-09
+    end: null
+    note: Promoted from frontend to full-stack.
+    summary: >-
+      Working as a full-stack developer across web, backend, and mobile
+      applications, plus the internal AI tooling and multi-agent harness the
+      engineering and operations teams use every day.
+    bullets:
+      - >-
+        Worked across the web app and API, built with tools including Next.js,
+        Relay, NestJS, Prisma, and GraphQL, on a multi-tenant education platform.
+      - >-
+        Built an in-house omnichannel support desk that replaced a third-party
+        live chat: a site widget, email threading, Instagram/Messenger/WhatsApp
+        replies in one inbox, and CSAT.
+      - >-
+        Designed adaptive (staged) exams end to end: modules, score-band
+        routing, per-module timers, and admin stage results.
+      - >-
+        Rebuilt email campaigns: cancellable sends, variable chips, scheduling,
+        quick-send from any screen, and subscriber-only blocks for paid
+        newsletters.
+      - >-
+        Grew the automation engine by 25 triggers, 35 conditions, and 10 actions
+        in one release, with the builder UI in three languages.
+      - >-
+        Built MCP servers exposing a set of platform tools, including an org
+        doctor that health-scans 11 areas, and worked with the MCP Apps SDK to
+        bring admin workflows into Claude.
+      - >-
+        Took Teachfluence Studio, the Expo/React Native admin app, to its 1.0
+        release candidate on TestFlight: Sign in with Apple, account deletion,
+        per-type push channels, and iPad support.
+      - >-
+        Built an autonomous multi-agent development harness that takes a Linear
+        ticket to a ready-to-merge PR: implementer and reviewer agents, a
+        calibration loop, and one orchestrator across three codebases.
+    link: https://teachfluence.com
+  - org: A private events & community platform
+    role: Founding Frontend Engineer
+    start: 2025-12
+    end: 2026-11
+    note: Part-time, name withheld
+    summary: >-
+      Built the web and mobile clients for an events and community product from
+      zero to 7,000+ users, owned the frontend architecture, and left in November
+      2026.
+    bullets:
+      - >-
+        Joined at founding and built the product from zero to 7,000+ users across
+        a Next.js 15 + React 19 web app and an Expo / React Native companion.
+      - >-
+        Owned architecture, planning, and roughly 99% of the frontend; de facto
+        frontend lead across web and mobile, working directly with backend,
+        design, and the founders.
+      - >-
+        Designed a whitelisted BFF that hides upstream response shapes and keeps
+        service-account credentials server-side; built the Storybook design
+        system from zero and shipped it across six locales.
+      - >-
+        Built the Vitest test architecture across a 16K+ line frontend codebase:
+        MSW-backed integration tests, coverage ratchets, and a pre-push release
+        gate.
+      - >-
+        Shipped paid ticketing and checkout, promotions, event lifecycle, member
+        segments, mailing, payouts, and the organizer revenue dashboard.
+      - >-
+        Built the community layer as a social product on the same account model:
+        channels, DMs, announcements, galleries, Discord-style voice rooms, and
+        1-on-1 voice/video over LiveKit.
+      - >-
+        Built the organizer panel for events, members, segments, mailing, and
+        revenue, including the exports and bulk actions the operations team used
+        every week.
+      - >-
+        Owned SEO and Search Console, including indexing, metadata, sitemap and
+        canonical hygiene, and search performance; reviewed and unblocked the
+        mobile and backend work that touched the frontend contract.
+    project: events-platform
+volunteering:
+  - label: Developer community
+    role: Executive, Associate, Pioneer Member
+    start: 2024-05
+    end: 2026-11
+    summary: >-
+      Two and a half years of community management and event organization:
+      leading a team of eight, running large events, and shipping the
+      community's internal platforms.
+    bullets:
+      - >-
+        Progressed from pioneer member to associate and then executive, taking
+        on more ownership of operations, people, and delivery at each step.
+      - >-
+        Led a team of eight across internal and freelance projects: weekly
+        planning, project guidance, code review, and feedback.
+      - >-
+        Organized conferences, summits, workshops, and meetups for 70 to 300+
+        attendees, including a 200+ attendee mobile conference with 30+
+        speakers and a 250+ attendee web conference with 20 speakers.
+      - >-
+        Owned speaker and sponsor outreach end to end: sourcing and briefing
+        speakers, preparing venues and schedules, and coordinating partners.
+      - >-
+        Built community programs including a frontend bootcamp and certification
+        course; mentored participants and onboarded new organizers.
+      - >-
+        Shipped internal platforms for events, learning, mailing, and
+        e-commerce automation so the community could run with a small team.
+
+  - label: Campus developer community
+    role: Organiser, Vice President, Core Team
+    start: 2023-12
+    end: 2026-05
+    summary: >-
+      Helped run a campus developer community across three roles, from core
+      team to organiser.
+    bullets:
+      - >-
+        Built an alumni and student network and ran summits, workshops, and
+        meetups for 100-250+ attendees.
+      - >-
+        Owned speaker and sponsor outreach, event operations, and the onboarding
+        of new organizers.
+      - >-
+        Worked with the department of communities to improve how the community
+        runs.

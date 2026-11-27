@@ -1,0 +1,101 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enable pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.20.0 --activate
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Install age
+        run: sudo apt-get update && sudo apt-get install -y age
+
+      - name: Decrypt CV source and build PDFs
+        env:
+          AGE_SECRET_KEY: ${{ secrets.AGE_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${AGE_SECRET_KEY:-}" ]; then
+            echo "AGE_SECRET_KEY is not configured" >&2
+            exit 1
+          fi
+          install -d -m 700 "$RUNNER_TEMP/age"
+          printf '%s\n' "$AGE_SECRET_KEY" > "$RUNNER_TEMP/age/website.key"
+          age -d -i "$RUNNER_TEMP/age/website.key" cv/data.yml.age > cv/data.yml
+          pnpm cv
+          rm -f "$RUNNER_TEMP/age/website.key"
+
+      - name: Build
+        run: pnpm build
+
+      - name: Verify
+        run: pnpm check
+
+      - name: Install deploy tools
+        run: sudo apt-get update && sudo apt-get install -y rsync age
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host deploy-target
+            HostName $DEPLOY_HOST
+            User ${{ secrets.DEPLOY_USER }}
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+          chmod 600 ~/.ssh/config
+
+      - name: Deploy production
+        if: github.ref_name == 'main'
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+          TARGET="/srv/www/furkanunsalan.dev/releases/${GITHUB_SHA}"
+          ssh deploy-target "mkdir -p '$TARGET'"
+          rsync -az --delete --chmod=D755,F644 -e "ssh -F ~/.ssh/config" dist/ "deploy-target:$TARGET/"
+          ssh deploy-target "cd /srv/www/furkanunsalan.dev && ln -sfn 'releases/${GITHUB_SHA}' current.new && mv -Tf current.new current && find releases -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -nr | tail -n +6 | cut -d' ' -f2- | xargs -r rm -rf"
+
+      - name: Deploy preview
+        if: github.ref_name == 'develop'
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+          ssh deploy-target "mkdir -p /srv/www/furkanunsalan.dev/preview"
+          rsync -az --delete --chmod=D755,F644 -e "ssh -F ~/.ssh/config" dist/ "deploy-target:/srv/www/furkanunsalan.dev/preview/"

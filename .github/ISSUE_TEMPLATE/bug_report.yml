@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a broken page, link, or build problem.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the URL, expected result, and actual result.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and OS, if the issue is visual.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+
+# Local CV source and generated PDFs. The public repo carries an age-encrypted
+# copy instead; see README.
+cv/data.yml
+public/cv/*.pdf
+cv/*.key
+*.age.key
+.env
+.env.*
+
+# One-off export from the old database.
+_export/

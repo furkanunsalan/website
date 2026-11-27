@@ -1,0 +1,36 @@
+header:
+  name: Your Name
+  role: Your Role
+  email: hello@example.com
+  location: City, Country
+  website: https://example.com
+  summary: A short professional summary.
+
+experience:
+  - organization: Example Company
+    role: Full Stack Developer
+    start: 2025-01
+    end: null
+    location: Remote
+    bullets:
+      - Built and maintained web applications.
+
+projects:
+  - name: Example Project
+    role: Creator
+    start: 2024
+    end: 2026
+    stack: TypeScript, PostgreSQL
+    bullets:
+      - Designed and shipped the product.
+
+education:
+  - institution: Example University
+    degree: BSc Computer Engineering
+    start: 2023
+    end: 2027
+    gpa: "0.00"
+
+skills:
+  - TypeScript
+  - PostgreSQL
