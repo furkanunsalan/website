@@ -2,7 +2,7 @@ name: Deploy
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
+    environment: production
     steps:
       - uses: actions/checkout@v4
 
@@ -89,13 +89,3 @@ jobs:
           ssh deploy-target "mkdir -p '$TARGET'"
           rsync -az --delete --chmod=D755,F644 -e "ssh -F $HOME/.ssh/config" dist/ "deploy-target:$TARGET/"
           ssh deploy-target "cd /srv/www/furkanunsalan.dev && ln -sfn 'releases/${GITHUB_SHA}' current.new && mv -Tf current.new current && find releases -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -nr | tail -n +6 | cut -d' ' -f2- | xargs -r rm -rf"
-
-      - name: Deploy preview
-        if: github.ref_name == 'develop'
-        env:
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-        run: |
-          set -euo pipefail
-          ssh deploy-target "mkdir -p /srv/www/furkanunsalan.dev/preview"
-          rsync -az --delete --chmod=D755,F644 -e "ssh -F $HOME/.ssh/config" dist/ "deploy-target:/srv/www/furkanunsalan.dev/preview/"
