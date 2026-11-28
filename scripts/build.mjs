@@ -138,7 +138,12 @@ function robots() {
 Allow: /
 Disallow: /admin/
 Disallow: /api/
-Disallow: /ia_archiver
+
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: archive.org_bot
+Disallow: /
 
 Sitemap: ${site.url}/sitemap.xml
 `;
