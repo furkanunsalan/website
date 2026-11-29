@@ -2,10 +2,9 @@ node_modules/
 dist/
 .DS_Store
 
-# Local CV source and generated PDFs. The public repo carries an age-encrypted
-# copy instead; see README.
+# Private CV source (an age-encrypted copy lives in Proton Drive) and key
+# material. The generated PDFs under public/cv/ ARE committed: CI has no age key.
 cv/data.yml
-public/cv/*.pdf
 cv/*.key
 *.age.key
 .env

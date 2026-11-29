@@ -71,7 +71,9 @@ GitHub Actions needs these repository secrets:
 | `DEPLOY_HOST` | VPS hostname or IP |
 | `DEPLOY_USER` | `deploy` |
 | `DEPLOY_SSH_KEY` | private key for the deploy user |
-| `AGE_SECRET_KEY` | age identity used to decrypt `cv/data.yml.age` |
+
+The workflow needs **no age key**: the CV PDFs are committed under `public/cv/`
+(see below), so a deploy is just build + rsync.
 
 The deploy user owns `/srv/www/furkanunsalan.dev` only. Caddy serves `/srv/www/furkanunsalan.dev/current` for production and `/srv/www/furkanunsalan.dev/preview` for the preview branch. Access logs for the site are disabled.
 
@@ -79,16 +81,28 @@ Manual production deploy:
 
 ```sh
 pnpm install --frozen-lockfile
-# CV data is encrypted to the VPS backup age recipient — the only age key in use.
-# Export that identity from Proton Pass to a 600 file first (e.g. ~/.config/secrets/vps-age.txt):
-age -d -i /path/to/vps-age.txt cv/data.yml.age > cv/data.yml
-pnpm cv
 pnpm build
 pnpm check
 rsync -az --delete dist/ deploy@host:/srv/www/furkanunsalan.dev/releases/$(git rev-parse --short HEAD)/
 ```
 
-Rotate the deploy key if it is exposed. Never commit `.env` files, the age identity, `cv/data.yml`, or generated PDFs.
+### CV source and PDFs
+
+The CV source (`cv/data.yml`) is private. It is **not** in the repo and neither is
+an encrypted copy — it lives age-encrypted in Proton Drive as
+`[98] Backups/website/data.yml.age`, encrypted to the same recipient as the VPS
+backups (the only age key in use). To change the CV:
+
+```sh
+# export the VPS backup identity from Proton Pass to a 600 file first
+age -d -i ~/.config/secrets/vps-age.txt ~/Library/CloudStorage/ProtonDrive-*/"[98] Backups/website/data.yml.age" > cv/data.yml
+pnpm cv                      # regenerate public/cv/*.pdf
+git add public/cv/*.pdf && git commit -m "Update CV"
+```
+
+Rotate the deploy key if it is exposed. Never commit `.env` files, the age
+identity or `cv/data.yml`; the generated PDFs are committed on purpose because
+the site publishes them verbatim.
 
 ## Licenses
 
