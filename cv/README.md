@@ -6,7 +6,9 @@ The CV and the one-page resume are generated from a single source with `@react-p
 
 ```sh
 cd ..
-age -d -i ~/.config/secrets/website-age.txt cv/data.yml.age > cv/data.yml
+# Encrypted to the VPS backup age recipient (single key): export that identity
+# from Proton Pass to a 600 file first.
+age -d -i ~/.config/secrets/vps-age.txt cv/data.yml.age > cv/data.yml
 pnpm cv
 ```
 

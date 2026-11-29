@@ -79,7 +79,9 @@ Manual production deploy:
 
 ```sh
 pnpm install --frozen-lockfile
-age -d -i /path/to/website-age.txt cv/data.yml.age > cv/data.yml
+# CV data is encrypted to the VPS backup age recipient — the only age key in use.
+# Export that identity from Proton Pass to a 600 file first (e.g. ~/.config/secrets/vps-age.txt):
+age -d -i /path/to/vps-age.txt cv/data.yml.age > cv/data.yml
 pnpm cv
 pnpm build
 pnpm check
