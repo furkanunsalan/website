@@ -1,8 +1,8 @@
 name: Furkan Ünsalan
 role: Full-stack engineer
 location: Istanbul, Türkiye
-email: hello@furkanunsalan.dev
-emailText: hello [at] furkanunsalan [dot] dev
+email: hi@furkanunsalan.dev
+emailText: hi [at] furkanunsalan [dot] dev
 tagline: I build platforms where people meet.
 intro: |
   Software engineering student who keeps ending up on the parts of the web that
@@ -19,8 +19,8 @@ links:
   - label: X
     url: https://x.com/furkanunsalan
   - label: Email
-    text: hello [at] furkanunsalan [dot] dev
-    url: mailto:hello@furkanunsalan.dev
+    text: hi [at] furkanunsalan [dot] dev
+    url: mailto:hi@furkanunsalan.dev
 pgp:
   label: pgp::A728E9CA9578CBA7
   url: ""

@@ -2,7 +2,7 @@
 Furkan Ünsalan
 Role: software engineer, builder
 Location: Istanbul, Türkiye
-Contact: hello [at] furkanunsalan [dot] dev
+Contact: hi [at] furkanunsalan [dot] dev
 
 /* SITE */
 Standards: HTML5, CSS3

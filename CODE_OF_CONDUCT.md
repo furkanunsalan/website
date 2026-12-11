@@ -22,6 +22,6 @@ This applies to issues, pull requests, discussions, and other project spaces.
 
 ## Enforcement
 
-Report unacceptable behaviour to **hello@furkanunsalan.dev**. Reports are handled privately. Maintainers may edit or remove content, close threads, or block accounts when necessary.
+Report unacceptable behaviour to **hi@furkanunsalan.dev**. Reports are handled privately. Maintainers may edit or remove content, close threads, or block accounts when necessary.
 
 This policy is adapted from the Contributor Covenant, version 2.1.

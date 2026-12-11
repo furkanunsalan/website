@@ -16,7 +16,7 @@ analytics and are rotated.
 
 ## Contact
 
-If you email [hello [at] furkanunsalan [dot] dev](mailto:hello@furkanunsalan.dev),
+If you email [hi [at] furkanunsalan [dot] dev](mailto:hi@furkanunsalan.dev),
 your message and address stay in my mailbox so I can reply. The mailbox is
 provided by Proton. Ask me to delete a message and I will.
 
@@ -35,4 +35,4 @@ email, the message stays in my mailbox so I can reply; ask me to delete it and
 I will.
 
 Controller: Furkan Ünsalan · Istanbul, Türkiye ·
-[hello [at] furkanunsalan [dot] dev](mailto:hello@furkanunsalan.dev)
+[hi [at] furkanunsalan [dot] dev](mailto:hi@furkanunsalan.dev)
